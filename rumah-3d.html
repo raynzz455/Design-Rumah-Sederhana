@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Model 3D Detail Rumah 1 Lantai 6 × 10,3 m — Ventilasi, Pipa & Blueprint</title>
+<style>
+  :root {
+    --bg: #dce8ea;
+    --ink: #17292d;
+    --panel: #ffffff;
+    --accent: #2c6e7a;
+    --muted: #5a7278;
+    --border: #b8cdd1;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121e21;
+      --ink: #e4efef;
+      --panel: #1d2f33;
+      --accent: #5fa8c9;
+      --muted: #93aeb4;
+      --border: #314b51;
+      color-scheme: dark;
+    }
+  }
+  html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06); z-index: 10;
+  }
+  header h1 { font-size: 13.5px; font-weight: 700; margin: 0 auto 0 0; }
+  header h1 span { font-weight: 400; color: var(--muted); font-size: 11.5px; margin-left: 6px; }
+  button {
+    font: 11.5px system-ui, sans-serif; font-weight: 500;
+    color: var(--ink); background: var(--bg); border: 1px solid var(--border);
+    border-radius: 5px; padding: 5px 9px; cursor: pointer; transition: all 0.15s;
+  }
+  button:hover { border-color: var(--accent); background: var(--panel); }
+  button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main { flex: 1; min-height: 0; position: relative; }
+  canvas { display: block; touch-action: none; }
+  #legend {
+    position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.9);
+    color: #17292d; padding: 8px 11px; border-radius: 6px; font-size: 11px;
+    border: 1px solid rgba(0,0,0,0.12); pointer-events: none; line-height: 1.5;
+    max-width: 265px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    #legend { background: rgba(29,47,51,0.9); color: #e4efef; border-color: rgba(255,255,255,0.12); }
+  }
+  #legend b { display: block; margin-bottom: 3px; font-size: 11.5px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  footer {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    padding: 8px 12px; background: var(--panel); border-top: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+  footer .views { display: flex; flex-wrap: wrap; gap: 4px; margin-right: auto; }
+  footer label { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+  footer small { width: 100%; color: var(--muted); font-size: 11px; }
+  #bp{position:absolute;inset:0;overflow:auto;z-index:5;background:#0f3d6e;color:#fff;padding:12px;font-size:13px}
+  #bp svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+  #bp table{border-collapse:collapse;margin:0 auto;max-width:640px;width:100%}#bp td{border:1px solid #9fc3e8;padding:3px 6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rumah 1 Lantai 6 × 10,3 m <span>v8: nyaman di HP</span></h1>
+  <button id="bpb">Blueprint garis</button>
+  <button id="atap">Atap</button>
+  <button id="air" class="active">Aliran udara</button>
+  <button id="pipe" class="active">Saluran & Pipa</button>
+  <button id="leak" class="active">Proteksi Bocor Kiri</button>
+  <button id="tet">Tembok Tetangga</button>
+  <button id="lbl" class="active">Label</button>
+</header>
+
+<main>
+  <div id="bp" hidden></div>
+  <div id="legend">
+    <b>Keterangan:</b>
+    <div><span class="dot" style="background:#00a896"></span> Udara masuk</div>
+    <div><span class="dot" style="background:#e76f51"></span> Udara panas / asap keluar</div>
+    <div><span class="dot" style="background:#0077b6"></span> Pipa air hujan / bekas (miring ≥ 2%)</div>
+    <div><span class="dot" style="background:#7f4f24"></span> Pipa air kotor kloset ke Biotank</div>
+    <div><span class="dot" style="background:#e63946"></span> Flashing & rongga udara anti-rembes (Barat)</div>
+    <div><span class="dot" style="background:#3a7ca5"></span> Selokan belakang terbuka 0,8 m</div>
+  </div>
+</main>
+
+<footer>
+  <div class="views">
+    <button data-v="0,7,16">Depan (Gang)</button>
+    <button data-v="0,18,0.1">Atas (Denah)</button>
+    <button data-v="-9,6,1">Sisi Kiri (Rembesan)</button>
+    <button data-v="-8,9,-14">Belakang (Selokan)</button>
+    <button data-v="10,7,4">Samping Timur</button>
+    <button data-v="9,9,13">Isometrik</button>
+  </div>
+  <label>Jam Matahari <input id="jam" type="range" min="6.5" max="17.5" step="0.5" value="9.5"> <output id="o"></output></label>
+  <small>Sisi kiri (barat) diberi rongga udara 5–10 cm + flashing seng/galvalum miring + membran waterproofing agar bocoran tembok tetangga tidak merembes ke dinding kamar.</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const T = THREE;
+const mainEl = document.querySelector('main');
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(45, 1, 0.1, 120);
+const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+mainEl.appendChild(renderer.domElement);
+
+const controls = new T.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.4, 0);
+controls.enableDamping = false;
+
+// Grup scene
+const house = new T.Group();
+const walls = new T.Group();
+const roof = new T.Group();
+const nbSides = new T.Group();
+const airflow = new T.Group();
+const pipes = new T.Group();
+const leakFix = new T.Group();
+const labels = new T.Group();
+scene.add(house, walls, roof, nbSides, airflow, pipes, leakFix, labels);
+
+const mat = (c, o = 1, side = T.DoubleSide) => new T.MeshLambertMaterial({ color: c, transparent: o < 1, opacity: o, side });
+
+function addMesh(geo, c, g = house, o = 1) {
+  const m = new T.Mesh(geo, mat(c, o));
+  m.castShadow = o >= 0.9;
+  m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+
+// Koordinat: x = 0..6 (Barat->Timur), y = 0..11.1 (Depan->Belakang)
+function B(x1, y1, x2, y2, z0, z1, c, g = house, o = 1) {
+  const w = Math.abs(x2 - x1), d = Math.abs(y2 - y1), h = Math.abs(z1 - z0);
+  const m = addMesh(new T.BoxGeometry(w, h, d), c, g, o);
+  m.position.set((x1 + x2) / 2 - 3, (z0 + z1) / 2, 5.15 - (y1 + y2) / 2);
+  return m;
+}
+
+function cyl(x, y, z, rad, h, c, g = house, rx = 0, rz = 0) {
+  const m = addMesh(new T.CylinderGeometry(rad, rad, h, 20), c, g);
+  m.position.set(x - 3, z, 5.15 - y);
+  if (rx) m.rotation.x = rx;
+  if (rz) m.rotation.z = rz;
+  return m;
+}
+
+// Pipa miring antar dua titik (untuk saluran air & kemiringan 2%)
+function pipeSeg(x1, y1, z1, x2, y2, z2, rad, c, g = pipes) {
+  const p1 = new T.Vector3(x1 - 3, z1, 5.15 - y1);
+  const p2 = new T.Vector3(x2 - 3, z2, 5.15 - y2);
+  const dir = new T.Vector3().subVectors(p2, p1);
+  const len = dir.length();
+  const geo = new T.CylinderGeometry(rad, rad, len, 12);
+  const m = new T.Mesh(geo, mat(c));
+  m.position.copy(p1).add(p2).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir.normalize());
+  g.add(m);
+  return m;
+}
+
+function arrow(x1, y1, z1, x2, y2, z2, color, g = airflow) {
+  const start = new T.Vector3(x1 - 3, z1, 5.15 - y1);
+  const end = new T.Vector3(x2 - 3, z2, 5.15 - y2);
+  const dir = new T.Vector3().subVectors(end, start);
+  const len = dir.length();
+  const ah = new T.ArrowHelper(dir.normalize(), start, len, color, 0.38, 0.22);
+  g.add(ah);
+}
+
+const W = 0xf2eee6, D = 0x8a5a35, G = 0x6cb4d4, DK = 0x303336, WD = 0xa9744a, OR = 0xd98c2b, WH = 0xf7f7f3, GR = 0x6f9a55;
+
+// Dinding: v=vertikal, f=muka bawah, t=tebal, a..b panjang; holes [p,q,z0,z1,jenis]
+const WL=[],VE=[],FU=[],CALC={area:0,plaster:0};
+function wall(v,f,t,a,b,holes=[],vents=[],faces=2){WL.push({v,f,t,a,b,holes});
+const P=(p,q,z0,z1,c=W,k=t,o=1)=>{if(q-p<.001||z1-z0<.001)return;const m=f+t/2;v?B(m-k/2,p,m+k/2,q,z0,z1,c,walls,o):B(p,m-k/2,q,m+k/2,z0,z1,c,walls,o)};
+const all=[...holes,...vents],cuts=[...new Set([a,b,...all.flatMap(h=>[h[0],h[1]])])].sort((m,n)=>m-n);
+for(let i=1;i<cuts.length;i++){const u=cuts[i-1],w=cuts[i];let z=.2;all.filter(h=>h[0]<=u&&h[1]>=w).sort((m,n)=>m[2]-n[2]).forEach(h=>{P(u,w,z,h[2]);z=h[3]});P(u,w,z,3.25)}
+for(const[p,q,z0,z1,k]of holes)k=='w'?P(p,q,z0,z1,G,.02,.45):P(p,q,z0,z1,D,.04);
+for(const[p,q,z0,z1]of vents){VE.push({v,f,p,q,z0,z1});for(let z=z0+.02;z<z1-.03;z+=.13)P(p,q,z,z+.025,0x00a896,t+.02)}
+const n=(b-a)*3.05-all.reduce((s,h)=>s+(h[1]-h[0])*(h[3]-Math.max(.2,h[2])),0);CALC.area+=n;CALC.plaster+=n*faces}
+const dw=(p,q)=>[p,q,.2,2.3,'d'],wn=(p,q)=>[p,q,1.05,2,'w'];
+wall(1,.05,.14,.8,10.3,[],[],1);wall(1,5.86,.14,.8,10.3,[],[],1);
+wall(0,.8,.14,.19,5.86,[wn(.9,2.3),wn(3.35,4.55),dw(4.8,5.7)],[[.9,2.3,2,2.55],[3.35,4.55,2,2.55],[4.8,5.7,2.45,2.9]]);
+wall(1,2.99,.13,.94,8.42,[dw(2.69,3.49),dw(4.45,5.25),dw(6.95,7.75)],[[2.69,3.49,2.4,2.9],[4.45,5.25,2.4,2.9],[6.95,7.75,2.4,2.9]]);
+wall(0,3.74,.13,.19,2.99);wall(0,6.17,.13,.19,2.99);
+wall(0,5.4,.13,3.12,5.86,[dw(4.3,5.1)],[[4.3,5.7,2.45,2.95]]);
+wall(0,8.42,.14,.19,5.86,[[1.65,2.55,1,1.9,'w'],dw(2.95,3.65)],[[1.65,2.55,1.9,2.4],[2.95,3.65,2.35,2.85]]);
+wall(0,10.16,.14,.19,1.48);wall(0,10.16,.14,3.73,5.86,[],[[4.75,5.65,1.85,2.45]]);
+wall(1,1.35,.13,8.56,10.16,[dw(8.9,9.7)],[[8.9,9.7,2.35,2.8]]);
+wall(1,3.73,.13,8.56,10.16,[[8.65,9.35,.2,2.2,'d']],[[9.6,10.05,1.9,2.4]]);
+// lantai, gang, selokan, tetangga, rembesan
+B(-1.5,-2.2,7.5,0,-.15,.02,0x666a6d);B(0,0,6,.8,0,.05,0xa8aba8);B(.19,.94,5.86,8.42,0,.2,0xddd2bd);B(.19,8.56,1.35,10.16,0,.2,0xbfb9ac);B(1.48,8.56,3.73,10.3,0,.05,GR);B(3.86,8.56,5.86,10.16,0,.16,0x9cbec7);
+B(-.3,10.3,6.3,11.1,-.3,-.1,0x3a7ca5);B(-.3,11.15,6.3,11.4,0,4.8,0x8a9498,house,.7);B(-.17,0,-.01,10.3,0,4.1,0x8d979a,nbSides,.35);B(6.01,0,6.2,10.3,0,3.9,0x8d979a,nbSides,.35);
+B(.04,.8,.05,10.3,0,3.25,0xe63946,leakFix,.6);B(-.03,.8,.2,10.3,3.25,3.29,0xe63946,leakFix);
+// furnitur: [nama, ukuran, x1,y1,x2,y2,tinggi,warna]
+for(const f of[['Kasur','160×200',.19,.94,2.29,2.64,.45,0x6d8fb3],['Lemari','150×55×210',.19,3.19,1.69,3.74,2.1,OR],['Kasur','120×200',.19,3.87,2.24,5.12,.45,0x82a38a],['Lemari','120×55×210',.19,5.62,1.39,6.17,2.1,OR],['Kasur','90×200',.19,6.3,2.24,7.3,.45,0xc98a7a],['Lemari','120×55×210',.19,7.87,1.39,8.42,2.1,OR],
+['Bufet','120×40×50',3.12,1.1,3.52,2.3,.5,OR],['Sofa','180×80',5.06,2.3,5.86,4.1,.42,0x6d8fb3],['Meja tamu','90×50×45',4.04,2.75,4.54,3.65,.45,WD],['Meja dapur','190×60×85',5.26,5.6,5.86,7.5,.85,WD],['Kulkas','60×65×170',5.21,7.6,5.86,8.2,1.7,0xd8dee0],['Meja makan','80×60×75',3.12,5.65,3.72,6.45,.75,WD],['Kursi','40×40',3.75,5.85,4.15,6.25,.45,WD],['Kursi','40×40',3.22,6.5,3.62,6.9,.45,WD],
+['Rak','150×40×200',.19,8.6,.59,10.1,2,OR],['Mesin cuci','60×60×90',2.35,9.55,2.95,10.15,.9,WH],['Bak mandi','60×60×80',3.86,9.56,4.46,10.16,.8,0x5fa8c9],['Kloset','40×68',5.16,9.48,5.56,10.16,.42,WH],['Wastafel','45×35',4.65,8.56,5.1,8.91,.85,WH]]){
+const[n,s,a,b,c,d,h,k]=f;FU.push(f);const q=(x1,y1,x2,y2,z0,z1,col)=>B(x1,y1,x2,y2,z0+.2,z1+.2,col);
+if(n=='Bak mandi'){q(a,b,c,d,0,.06,WH);for(const r of[[a,b,a+.06,d],[c-.06,b,c,d],[a,b,c,b+.06],[a,d-.06,c,d]])q(...r,0,h,WH);q(a+.06,b+.06,c-.06,d-.06,.06,h-.12,k)}
+else if(n=='Kasur'){q(a,b,c,d,0,.25,WD);q(a+.07,b+.03,c-.03,d-.03,.25,h,WH);q(a+.7,b+.02,c-.02,d-.02,h,h+.04,k);q(a,b,a+.06,d,0,.95,WD);q(a+.12,b+.1,a+.5,d-.1,h,h+.1,0xfff3d6)}
+else if(n.startsWith('Meja')&&n!='Meja dapur'||n=='Kursi'){q(a,b,c,d,h-.04,h,k);for(const x of[a,c-.05])for(const y of[b,d-.05])q(x,y,x+.05,y+.05,0,h-.04,DK);if(n=='Kursi')b<6?q(c-.04,b,c,d,h,h+.45,k):q(a,d-.04,c,d,h,h+.45,k)}
+else if(n=='Sofa'){q(a,b,c,d,.1,h,k);q(c-.18,b,c,d,h,.85,k);for(const y of[b,d-.12])q(a,y,c,y+.12,h,.62,k)}
+else if(n=='Kloset'){cyl((a+c)/2,b+.22,.41,.19,.42,WH);q(a,d-.18,c,d,.35,.75,WH)}
+else if(n=='Wastafel'){cyl(c-.17,(b+d)/2,.57,.05,.75,WH);q(a,b,c,d,h-.1,h,WH)}
+else{q(a,b,c,d,0,h,k);const face=a<1&&d-b<.6?1:0;if(face)for(let x=a+(c-a)/2;x<c;x+=9)q(x-.01,b-.01,x+.01,b,.05,h-.05,DK);
+else{const x=a>3.5?a-.01:c;for(let y=b+.45;y<d-.1;y+=.45)q(x,y,x+.01,y+.02,.05,h-.05,DK)}
+if(n=='Meja dapur'){q(a-.02,b,c,d,h,h+.04,DK);for(const y of[6.45,6.8])cyl(5.56,y,h+.27,.1,.04,0x777777)}}}
+// atap, cerobong, toren
+const A=Math.PI/6,K=Math.tan(A),len=4.2/Math.cos(A);
+for(const[y,a,c]of[[2.5,A,0xa84739],[6.4,-A,0x913c30]]){const m=addMesh(new T.BoxGeometry(6,.08,len),c,roof);m.position.set(0,3.35+2.1*K,5.15-y);m.rotation.x=a}
+for(const x of[.12,5.93]){const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute([x-3,3.25,4.75,x-3,3.35+4.2*K,.7,x-3,3.25,-3.35],3));g.computeVertexNormals();addMesh(g,W,roof);for(let i=0;i<5;i++)B(x-.04,4,x+.04,4.9,4.3+i*.14,4.36+i*.14,0x00a896,roof)}
+B(3.73,8.56,6,10.3,3.25,3.38,0x98a0a3,roof);cyl(5.2,9.4,3.85,.4,.9,0x2b6cb0,roof);
+cyl(1.5,5,4.5,.1,2.6,0x8a9296,roof);cyl(1.5,5,5.9,.22,.25,0xcad0d4,roof);cyl(5.56,6.5,3.75,.08,2.4,0x7a8286,roof);cyl(5.56,6.5,4.98,.17,.08,0x454a4d,roof);
+// kanopi: jendela depan dan jalan ke KM
+for(const k of[[.8,.25,2.4,.8],[3.25,.25,5.8,.8],[2.9,8.56,3.73,9.1]])B(...k,3,3.06,0x4b5154,roof);
+// pipa
+cyl(2.6,9.4,-.4,.5,.75,0x457b9d,pipes);B(4.7,7.7,5.1,8.1,-.05,.15,0x90be6d,pipes);
+pipeSeg(5.36,9.8,.08,2.6,9.4,-.01,.055,0x7f4f24);
+for(const p of[[5.56,6.2,.1,4.9,7.9,.06],[4.9,7.9,.06,4.2,10.5,-.08],[4.7,9.5,.04,4.2,10.5,-.08],[2.65,9.8,.05,4.2,10.5,-.08],[2.6,9.4,-.08,2.6,10.5,-.1]])pipeSeg(...p,.04,0x0077b6);
+for(const p of[[.3,8.6,3.25,.3,8.6,.05],[.3,8.6,.05,1.5,10.5,-.08],[5.75,.9,3.25,5.75,.9,.05],[5.75,.9,.05,5.75,-.2,.02]])pipeSeg(...p,.04,0x00b4d8);
+// jalur udara
+const IN=0x00a896,OUT=0xe76f51;
+const FL=[[IN,[1.6,0,2.25],[1.6,1.4,2.25],[2.5,3.09,2.65],[3.6,3.09,2.65]],[IN,[3.9,0,2.25],[3.9,2,2.25]],[IN,[5.25,0,2.72],[5.25,1.8,2.72]],[IN,[3.7,4.85,2.65],[2.2,4.85,2.65]],[OUT,[2.2,4.85,2.65],[1.5,5,3.2],[1.5,5,6.5]],[IN,[4.6,3.9,2.7],[5,4.9,2.7],[5,6.3,2.7]],[OUT,[5,6.3,2.7],[3.3,7.9,2.6],[3.3,9.25,2.6],[3,9.6,4.8]],[IN,[5,6.3,2.7],[3.6,7.35,2.65],[2.5,7.35,2.65]],[OUT,[2.5,7.35,2.65],[2.2,7.9,2.15],[2.2,9.2,2.15],[2.4,9.5,4.8]],[OUT,[5.2,9.6,2.15],[5.2,10.8,2.15]],[IN,[2.1,9.3,2.55],[.8,9.3,2.55]],[OUT,[5.56,6.5,3],[5.56,6.5,5.8]]];
+for(const[c,...p]of FL)for(let i=1;i<p.length;i++)i<p.length-1?pipeSeg(...p[i-1],...p[i],.025,c,airflow):arrow(...p[i-1],...p[i],c);
+const nm=x=>x.toFixed(2).replace('.',',');
+const RM=[['K. Utama',.19,.94,2.99,3.74],['K. 2',.19,3.87,2.99,6.17],['K. 3',.19,6.3,2.99,8.42],['R. keluarga',3.12,.94,5.86,5.4],['Dapur',3.12,5.53,5.86,8.42],['Gudang',.19,8.56,1.35,10.16],['Sumur udara',1.48,8.56,3.73,10.16],['KM',3.86,8.56,5.86,10.16]];
+const size=r=>nm(r[3]-r[1])+' × '+nm(r[4]-r[2]);
+function tag(t,x,y,z,w,h){const c=document.createElement('canvas');c.width=300;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,300,h);g.fillStyle='#17292d';g.font='bold 26px sans-serif';g.textAlign='center';t.forEach((s,i)=>g.fillText(s,150,28+i*30));const e=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));e.scale.set(w,w*h/300,1);e.position.set(x-3,z,5.15-y);labels.add(e)}
+for(const r of RM)tag([r[0],size(r)+' m'],(r[1]+r[3])/2,(r[2]+r[4])/2,2,1.15,68);
+const VN=[[1.6,.87,'Jalusi di atas jendela K. Utama: masuk'],[3.05,3.09,'Jalusi atas pintu K. Utama'],[3.9,.87,'Jalusi di atas jendela ruang keluarga: masuk'],[5.25,.87,'Jalusi atas pintu utama: masuk'],[3.05,4.85,'Jalusi atas pintu K. 2'],[1.5,5,'Cerobong K. 2 tembus atap: keluar'],[2.1,8.49,'Jalusi jendela K. 3: keluar ke sumur udara'],[3.05,7.35,'Jalusi atas pintu K. 3'],[5,5.46,'Jalusi sekat dapur'],[3.3,8.49,'Jalusi atas pintu belakang: keluar'],[5.56,6.5,'Cerobong hood dapur'],[5.2,10.23,'Jalusi atas KM'],[1.41,9.3,'Jalusi pintu gudang'],[.12,4.45,'Jalusi segitiga atap (dua sisi)']];
+VN.forEach(([x,y],i)=>tag([String(i+1)],x,y,1.6,.9,34));
+function blueprint(){const X=x=>(x+.9)*100,Y=y=>(11.6-y)*100;let o='';
+const L=(a,b,c,d,w=2,col='#fff',ds='')=>o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${ds}"/>`;
+const tx=(x,y,t,z=14,col='#fff')=>o+=`<text x="${x}" y="${y}" font-size="${z}" fill="${col}" text-anchor="middle">${t}</text>`;
+const R=(a,b,c,d,fill,st='none')=>o+=`<rect x="${X(a)}" y="${Y(d)}" width="${(c-a)*100}" height="${(d-b)*100}" fill="${fill}" stroke="${st}"/>`;
+R(0,0,6,.8,'#667b8f');tx(X(3),Y(.35),'COR BERSAMA 0,80 (di luar bangunan)');
+for(const w of WL){const r=(p,q,f,t,c)=>w.v?R(f,p,f+t,q,c):R(p,f,q,f+t,c);let u=w.a;for(const[p,q,,,k]of w.holes){r(u,p,w.f,w.t,'#fff');k=='w'?r(p,q,w.f+w.t/2-.02,.04,'#7fd4ff'):r(p,q,w.f+w.t/2-.012,.025,'#ffd166');u=q}r(u,w.b,w.f,w.t,'#fff')}
+for(const[n,s,a,b,c,d]of FU){R(a,b,c,d,'none','#9fc3e8');const x=X((a+c)/2),y=Y((b+d)/2);if(n!='Kursi'){tx(x,y,n,10,'#cfe3f7');tx(x,y+11,s.split('×').slice(0,2).join('×'),9,'#cfe3f7')}}
+for(const r of RM){const x=X(r[1]<3?2.55:(r[1]+r[3])/2),y=Y(r[0]=='R. keluarga'?4.7:r[0]=='Dapur'?8:(r[2]+r[4])/2+.1),s=r[1]<3&&r[3]<3.5&&r[0]!='Gudang';const cx=r[0]=='Gudang'?X(.97):r[0]=='KM'?X(4.75):r[0]=='Sumur udara'?X(2.6):x;tx(cx,y,r[0],12);tx(cx,y+14,size(r),11,'#ffd166')}
+VN.forEach(([x,y],i)=>{o+=`<circle cx="${X(x)}" cy="${Y(y)}" r="10" fill="#00a896"/>`;tx(X(x),Y(y)+4,i+1,11)});
+for(const[a,b,c,d]of[[1,2.64,1,3.19],[2.29,1.6,2.99,1.6],[1,5.12,1,5.62],[2.24,4.2,2.99,4.2],[1,7.3,1,7.87],[2.24,6.6,2.99,6.6],[3.12,3.2,4.04,3.2],[4.54,3.2,5.06,3.2],[4.15,6.05,5.26,6.05],[4.46,10,5.16,10],[5.56,9.75,5.86,9.75],[5.36,8.56,5.36,9.48],[.59,9.6,1.35,9.6]]){const l=Math.hypot(c-a,d-b),k=l<.595&&a!=4.54&&a!=5.56?'#ff9f43':'#5dff9b';L(X(a),Y(b),X(c),Y(d),2.5,k,'4 3');tx(X((a+c)/2)+(a==c?18:0),Y((b+d)/2)-4,nm(l),11,k)}
+const ch=(v,at,p)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],m=(a+b)/2,l=nm(b-a);if(v){L(at,Y(a),at,Y(b),1,'#ffd166');L(at-5,Y(a),at+5,Y(a),1,'#ffd166');tx(at+18,Y(m)+4,l,10,'#ffd166')}else{L(X(a),at,X(b),at,1,'#ffd166');L(X(a),at-5,X(a),at+5,1,'#ffd166');tx(X(m),at-(i%2?6:19),l,10,'#ffd166')}}};
+ch(1,X(6)+14,[0,.8,.94,3.74,3.87,6.17,6.3,8.42,8.56,10.16,10.3]);ch(0,40,[0,.05,.19,2.99,3.12,5.86,6]);ch(0,100,[.19,1.35,1.48,3.73,3.86,5.86]);
+const plan=`<svg viewBox="0 0 750 1180">${o}</svg>`;o='';
+// potongan depan-belakang
+const P=y=>40+y*62,Q=z=>430-z*62,l=(a,b,c,d,w,col,ds)=>L(P(a),Q(b),P(c),Q(d),w,col,ds);
+l(0,0,11.4,0,2);l(.8,.2,8.5,.2,4);l(.8,.2,.8,1.05,6);l(.8,1.05,.8,2,3,'#7fd4ff');l(.8,2.55,.8,3.25,6);l(5.46,.2,5.46,2.45,6);l(5.46,2.95,5.46,3.25,6);l(8.5,2.25,8.5,2.35,6);l(8.5,2.85,8.5,3.25,6);l(.8,3.25,8.5,3.25,2);l(.4,3.35,4.45,5.77,5);l(4.45,5.77,8.5,3.35,5);l(11.2,0,11.2,4.8,9,'#aab');l(5,3.25,5,5.8,6,'#cad0d4');
+for(const a of[[0,2.25,2,2.25],[2,2.25,4.8,2.7],[4.8,2.7,6.3,2.7],[6.3,2.7,9.3,2.6],[9.3,2.6,9.4,5.6],[5,3.3,5,6.4]]){l(...a,3,'#ffd166','8 5');o+=`<circle cx="${P(a[2])}" cy="${Q(a[3])}" r="5" fill="#ffd166"/>`}
+tx(P(5),Q(6.6),'Cerobong K. 2');tx(P(9.6),Q(5.9),'Sumur udara');tx(P(11),Q(5),'Tetangga');tx(P(1.6),Q(-.4),'Depan');tx(P(9.4),Q(-.4),'Belakang');
+tx(P(2),Q(3.45),'plafon 3,0 m dari lantai');tx(P(4.45),Q(6.05),'puncak ±5,8 m');tx(P(7.2),Q(5),'foil di bawah genteng');const o2=o;o='';
+const m2=x=>x.toFixed(1).replace('.',','),n=CALC.area,p=CALC.plaster,tb=r=>'<table>'+r.map(a=>'<tr>'+a.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
+$('bp').innerHTML=`<h2>Denah berukuran (meter, ukuran bersih dalam)</h2>${plan}<h2>Ukuran ruang</h2>${tb([['Ruang','Bersih (m)','Luas (m²)'],...RM.map(r=>[r[0],size(r),m2((r[3]-r[1])*(r[4]-r[2]))])])}
+<h2>Susunan tebal tembok</h2>${tb([['Lapisan','Sekat dalam','Depan/belakang'],['Bata ringan','10 cm','10 cm'],['Plester 1:4, dua sisi','2 × 1,2 cm','2 × 1,5 cm'],['Acian, dua sisi','2 × 0,2 cm','2 × 0,2 cm'],['Cat (dasar + 2 lapis)','± 0,02 cm','± 0,02 cm'],['Dipakai di denah','13 cm','14 cm']])}<p>Siar perekat ± 3 mm tidak menambah tebal. Tembok samping disisakan 14 cm, sisi luarnya tidak bisa diplester dari celah sempit. Barat: celah 5 cm dari batas.</p>
+<h2>Perkiraan bahan tembok (tanpa cadangan selain bata)</h2>${tb([['Luas tembok bersih',m2(n)+' m²'],['Bata ringan 60×20×10 (+5%)',Math.ceil(n*8.33*1.05)+' buah'],['Perekat ± 4 kg/m²',Math.ceil(n*4/40)+' sak 40 kg'],['Luas bidang plester',m2(p)+' m²'],['Semen plester (6,24 kg/m² pada 15 mm)',Math.ceil(p*6.24/50)+' sak 50 kg'],['Pasir pasang (0,024 m³/m²)',m2(p*.024)+' m³'],['Semen acian (3,25 kg/m²)',Math.ceil(p*3.25/50)+' sak 50 kg'],['Cat dasar + 2 lapis (± 10 m²/L per lapis)',Math.ceil(p*.3)+' L']])}<p>Koefisien plester dan acian mengacu SNI 2837:2008 (dipakai tebal 15 mm, jadi sedikit lebih). Cocokkan dengan AHSP terbaru dan kemasan produk. Belum termasuk fondasi, struktur, atap, lantai.</p>
+<h2>Uji muat furnitur (meter)</h2><p>Hijau: cukup. Oranye: kurang dari 0,60. Sofa–meja (0,52) dan samping kloset (0,30) hijau karena bukan jalur jalan. Patokan umum desain: samping kasur 0,60; jalan 0,60–0,90; area kerja dapur 0,90; depan kloset 0,60.</p>${tb([['Ruang','Hitungan','Hasil'],
+['K. Utama 2,80 × 2,80','Panjang: kasur 1,70 + sisa 0,55 + lemari 0,55 = 2,80<br>Lebar: kasur 2,10 + sisa 0,70 = 2,80','Muat, agak sempit. Kasur menempel dinding depan'],
+['K. 2: 2,80 × 2,30','Panjang: kasur 1,25 + sisa 0,50 + lemari 0,55 = 2,30<br>Lebar: kasur 2,05 + sisa 0,75 = 2,80','Muat, di bawah patokan. Pintu geser'],
+['K. 3: 2,80 × 2,12','Panjang: kasur 1,00 + sisa 0,57 + lemari 0,55 = 2,12<br>Lebar: kasur 2,05 + sisa 0,75 = 2,80','Muat, sedikit di bawah patokan. Pintu geser'],
+['R. keluarga 2,74 × 4,46','Lebar: jalan 0,92 + meja 0,50 + sela 0,52 + sofa 0,80 = 2,74<br>Panjang: depan sofa 1,36 + sofa 1,80 + belakang 1,30 = 4,46','Muat, lega'],
+['Dapur 2,74 × 2,89','Lebar: meja makan 0,60 + kursi dan sela 0,43 + jalan 1,11 + meja dapur 0,60 = 2,74<br>Panjang: meja dapur 1,90 + sela 0,10 + kulkas 0,60 = 2,60, sisa 0,29','Muat. Kursi untuk 2 orang'],
+['KM 2,00 × 1,60','Lebar: bak 0,60 + sela 0,70 + kloset 0,40 + sisa 0,30 = 2,00<br>Panjang: kloset 0,68 + depan 0,92 = 1,60','Muat dan wajar'],
+['Gudang 1,16 × 1,60','Lebar: rak 0,40 + jalan 0,76 = 1,16<br>Panjang: rak 1,50 dari 1,60','Muat. Pintu buka ke luar']])}
+<h2>Ukuran furnitur dan luas terpakai</h2>${tb([['Barang','Panjang × lebar (m)','Luas (m²)'],...FU.map(f=>{const a=f[4]-f[2],b=f[5]-f[3];return[f[0],nm(Math.max(a,b))+' × '+nm(Math.min(a,b)),nm(a*b)]})])}
+${tb([['Ruang','Lantai terpakai furnitur'],...RM.map(r=>[r[0],Math.round(100*FU.reduce((t,f)=>{const x=(f[2]+f[4])/2,y=(f[3]+f[5])/2;return x>r[1]&&x<r[3]&&y>r[2]&&y<r[4]?t+(f[4]-f[2])*(f[5]-f[3]):t},0)/((r[3]-r[1])*(r[4]-r[2])))+'%'])])}
+<p>Kasur: ukuran rangka (matras + 5–10 cm). Lemari 150 dan 120 cm sebaiknya bongkar-pasang dan berpintu geser agar mudah masuk kamar.</p>
+<h2>Potongan (skema)</h2><svg viewBox="0 0 780 470">${o2}</svg><h2>Tinggi, plafon, atap</h2>${tb([['Lantai dalam','+0,20 m dari cor'],['Plafon','3,0 m dari lantai (KM 2,7 m)'],['Ring balk (atas tembok)','± 3,25 m dari cor'],['Puncak atap, pelana 30°','± 5,8 m dari cor'],['Rangka plafon','Hollow galvalum, kisi 60 × 60 cm'],['Penutup plafon','Gypsum 9 mm; KM dan teritis GRC/kalsiboard'],['Bawah genteng','Aluminium foil bubble 2 sisi, ada celah udara'],['Tambahan','Glasswool 5 cm di atas plafon']])}<h2>Ventilasi</h2><ol>${VN.map(v=>'<li>'+v[2]+'</li>').join('')}</ol><p>Gambar konsep, bukan gambar kerja.</p>`}
+
+// Pencahayaan
+scene.add(new T.HemisphereLight(0xffffff, 0x5c6b66, 0.72));
+const sun = new T.DirectionalLight(0xfff1d6, 0.75);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0015;
+Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 });
+scene.add(sun);
+
+const $ = id => document.getElementById(id);
+function render() { renderer.render(scene, camera); }
+function updateSun() {
+  const h = +$('jam').value, a = (h - 6) / 12 * Math.PI;
+  sun.position.set(14 * Math.cos(a), 14 * Math.sin(a), 4);
+  $('o').textContent = String(Math.floor(h)).padStart(2, '0') + (h % 1 ? '.30' : '.00');
+  render();
+}
+function updateRoof() { walls.scale.y = leakFix.scale.y = airflow.scale.y = roof.visible ? 1 : 0.42; render(); }
+
+$('atap').onclick = () => { roof.visible = !roof.visible; $('atap').classList.toggle('active', roof.visible); updateRoof(); };
+$('air').onclick = () => { airflow.visible = !airflow.visible; $('air').classList.toggle('active', airflow.visible); render(); };
+$('pipe').onclick = () => { pipes.visible = !pipes.visible; $('pipe').classList.toggle('active', pipes.visible); render(); };
+$('leak').onclick = () => { leakFix.visible = !leakFix.visible; $('leak').classList.toggle('active', leakFix.visible); render(); };
+$('tet').onclick = () => { nbSides.visible = !nbSides.visible; $('tet').classList.toggle('active', nbSides.visible); render(); };
+$('lbl').onclick = () => { labels.visible = !labels.visible; $('lbl').classList.toggle('active', labels.visible); render(); };
+$('jam').oninput = updateSun;
+$('bpb').onclick=()=>{const b=$('bp');b.hidden=!b.hidden;$('bpb').classList.toggle('active',!b.hidden);if(!b.hidden&&!b.innerHTML)blueprint()};
+
+document.querySelectorAll('[data-v]').forEach(btn => {
+  btn.onclick = () => {
+    const v = btn.dataset.v.split(',').map(Number);
+    camera.position.set(...v);
+    if (v[1] > 15) { roof.visible = false; $('atap').classList.remove('active'); updateRoof(); }
+    controls.update(); render();
+  };
+});
+
+controls.addEventListener('change', render);
+new ResizeObserver(() => {
+  const w = mainEl.clientWidth, h = mainEl.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 65 : 45;
+  camera.updateProjectionMatrix(); render();
+}).observe(mainEl);
+
+roof.visible = false; nbSides.visible = false; airflow.visible = true; pipes.visible = true; leakFix.visible = true; labels.visible = true;
+camera.position.set(9.5, 9.5, 13.5); controls.update(); updateRoof(); updateSun();
+</script>
+<style>
+#zoom{position:absolute;right:8px;bottom:8px;z-index:6;display:flex;gap:6px}
+#zoom[hidden]{display:none}
+#zoom button{min-width:44px;min-height:44px;font-size:16px;background:var(--panel)}
+#bp{--z:1;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;padding-bottom:64px}
+#bp svg{width:calc(100% * var(--z));max-width:calc(640px * var(--z))}
+#bp h2,#bp p,#bp table,#bp ol{position:sticky;left:0}
+#ket{display:none}
+@media (max-width:700px),(max-height:500px){
+  header{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 8px}
+  header h1{display:none}
+  header button{min-height:40px;padding:3px;font-size:12px;line-height:1.15}
+  #ket{display:block}
+  #legend{display:none;max-width:calc(100% - 36px);font-size:12px}
+  #legend.open{display:block}
+  footer{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:4px;padding:6px 8px}
+  footer .views{flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:2px}
+  footer .views button{flex:none;min-height:40px;font-size:12px}
+  footer label{min-height:36px}
+  footer input[type=range]{flex:1;height:32px}
+  footer small{display:none}
+  #bp{--z:1.8;padding:8px 8px 64px}
+  #bp h2{font-size:15px}
+  #bp table{font-size:12px}
+  #bp td{overflow-wrap:anywhere;vertical-align:top}
+}
+@media (max-height:500px) and (orientation:landscape){
+  header{grid-template-columns:repeat(8,1fr)}
+  header button{min-height:34px;font-size:11px}
+  footer{flex-direction:row;align-items:center}
+  footer .views{flex:1;min-width:0}
+  footer .views button,footer label{min-height:34px}
+  footer input[type=range]{width:90px;flex:none}
+  #bp{--z:1}
+}
+</style>
+<script>
+(()=>{
+const k=document.createElement('button');k.id='ket';k.textContent='Keterangan';document.querySelector('header').appendChild(k);
+k.onclick=()=>k.classList.toggle('active',$('legend').classList.toggle('open'));
+const z=document.createElement('div');z.id='zoom';z.hidden=true;z.innerHTML='<button aria-label="Perkecil">−</button><button>Pas</button><button aria-label="Perbesar">+</button>';document.querySelector('main').appendChild(z);
+const set=v=>$('bp').style.setProperty('--z',Math.min(4,Math.max(1,v))),get=()=>+getComputedStyle($('bp')).getPropertyValue('--z');
+const[min,fit,plus]=z.children;min.onclick=()=>set(get()-.4);fit.onclick=()=>set(1);plus.onclick=()=>set(get()+.4);
+const fz=()=>{camera.zoom=matchMedia('(max-width:700px),(max-height:500px)').matches?1.35:1;camera.updateProjectionMatrix();render()};addEventListener('resize',fz);fz();
+$('bpb').addEventListener('click',()=>z.hidden=$('bp').hidden);
+})();
+</script>
+</body>
+</html>
